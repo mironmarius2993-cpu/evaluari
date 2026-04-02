@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<!-- saved from url=(0061)file:///C:/Users/miron/Downloads/EvaluareServiciiFixe_25.html -->
+<html lang="ro"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluări Servicii Fixe București</title>
+<link href="./16_files/css2" rel="stylesheet">
+<script>
+const SUPABASE_URL = 'https://xiuwtfitfakjathrxqbv.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_TiNoWQdPWsvTNfZxjZLPNg_EK0Un-sH';
+</script>
+<style>
+  :root {
+    --bg: #0f0f14; --surface: #16161e; --card: #1e1e2a; --border: #2a2a3a;
+    --accent: #7c6ff7; --accent2: #f7c66f; --green: #5de8a0; --red: #f76f6f;
+    --text: #e8e8f0; --muted: #7a7a9a; --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; }
+
+  /* AUTH SCREEN */
+  .auth-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .auth-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 40px; width: 100%; max-width: 420px; }
+  .auth-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; }
+  .auth-logo-dot { width: 40px; height: 40px; background: linear-gradient(135deg, var(--accent), var(--accent2)); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .auth-title { font-family: 'DM Serif Display', serif; font-size: 22px; }
+  .auth-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .auth-tabs { display: flex; gap: 4px; background: var(--card); padding: 4px; border-radius: 10px; margin-bottom: 24px; }
+  .auth-tab { flex: 1; padding: 8px; border-radius: 8px; border: none; background: transparent; color: var(--muted); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; transition: all .2s; }
+  .auth-tab.active { background: var(--accent); color: white; }
+  .auth-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .auth-label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .auth-input { background: var(--card); border: 1px solid var(--border); border-radius: 10px; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px; padding: 12px 14px; outline: none; transition: border-color .2s; width: 100%; }
+  .auth-input:focus { border-color: var(--accent); }
+  .auth-btn { width: 100%; padding: 12px; border-radius: 10px; border: none; background: var(--accent); color: white; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 8px; transition: all .2s; }
+  .auth-btn:hover { background: #6a5de0; }
+  .auth-btn:disabled { opacity: .6; cursor: not-allowed; }
+  .auth-msg { font-size: 13px; margin-top: 12px; text-align: center; padding: 10px; border-radius: 8px; }
+  .auth-msg.error { background: rgba(247,111,111,.15); color: var(--red); }
+  .auth-msg.success { background: rgba(93,232,160,.15); color: var(--green); }
+
+  /* APP */
+  header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 16px 40px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo-dot { width: 36px; height: 36px; background: linear-gradient(135deg, var(--accent), var(--accent2)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .logo-text { font-family: 'DM Serif Display', serif; font-size: 18px; }
+  .logo-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .header-right { display: flex; align-items: center; gap: 12px; }
+  .user-badge { font-size: 13px; color: var(--muted); background: var(--card); padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); }
+  .container { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
+  .tabs { display: flex; gap: 4px; margin-bottom: 32px; background: var(--surface); padding: 6px; border-radius: 12px; width: fit-content; flex-wrap: wrap; }
+  .tab { padding: 8px 20px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500; color: var(--muted); border: none; background: transparent; transition: all .2s; }
+  .tab.active { background: var(--accent); color: white; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  input[type=text], input[type=number], select, textarea { background: var(--card); border: 1px solid var(--border); border-radius: 10px; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px; padding: 10px 14px; outline: none; transition: border-color .2s; width: 100%; }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+  textarea { resize: vertical; min-height: 80px; }
+  select option { background: var(--card); }
+  .criteria-section { margin-bottom: 24px; }
+  .criteria-title { font-family: 'DM Serif Display', serif; font-size: 15px; color: var(--accent2); margin-bottom: 14px; }
+  .criteria-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .criteriu-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; transition: border-color .2s; }
+  .criteriu-card:hover { border-color: var(--accent); }
+  .criteriu-name { font-size: 13px; font-weight: 500; line-height: 1.3; }
+  .toggle-row { display: flex; gap: 6px; }
+  .toggle-btn { flex: 1; padding: 7px 4px; border-radius: 8px; border: 1.5px solid var(--border); background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; transition: all .15s; text-align: center; }
+  .toggle-btn.sel-da { background: var(--green); border-color: var(--green); color: #0f2a1e; }
+  .toggle-btn.sel-nu { background: var(--red); border-color: var(--red); color: #2a0f0f; }
+  .toggle-btn.sel-na { background: var(--muted); border-color: var(--muted); color: white; }
+  .nota-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .nota-label { font-size: 13px; color: var(--muted); font-weight: 500; }
+  .nota-value { font-family: 'DM Serif Display', serif; font-size: 42px; line-height: 1; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .nota-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .nota-bar-wrap { flex: 1; margin: 0 24px; }
+  .nota-bar-bg { background: var(--border); border-radius: 8px; height: 8px; overflow: hidden; }
+  .nota-bar-fill { height: 8px; border-radius: 8px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .4s ease; }
+  .btn { padding: 10px 20px; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; border: none; transition: all .2s; display: inline-flex; align-items: center; gap: 6px; }
+  .btn-primary { background: var(--accent); color: white; }
+  .btn-primary:hover { background: #6a5de0; }
+  .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover { border-color: var(--accent); }
+  .btn-success { background: var(--green); color: #0f2a1e; }
+  .btn-danger { background: var(--red); color: #2a0f0f; font-size: 12px; padding: 6px 12px; }
+  .btn-sm { padding: 6px 14px; font-size: 13px; }
+  .btn:disabled { opacity: .35; cursor: not-allowed; }
+  .btn-logout { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 6px 14px; font-size: 13px; border-radius: 8px; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all .2s; }
+  .btn-logout:hover { border-color: var(--red); color: var(--red); }
+  .form-actions { display: flex; gap: 10px; justify-content: flex-end; padding-top: 8px; }
+  .table-section { background: var(--surface); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
+  .table-header { padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+  .table-title { font-size: 15px; font-weight: 600; }
+  .badge { background: var(--accent); color: white; border-radius: 20px; padding: 2px 10px; font-size: 12px; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: var(--card); color: var(--muted); text-transform: uppercase; font-size: 10px; letter-spacing: .06em; padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(124,111,247,.05); }
+  .nota-chip { display: inline-block; padding: 2px 10px; border-radius: 20px; font-weight: 700; font-size: 12px; }
+  .nota-chip.high { background: rgba(93,232,160,.15); color: var(--green); }
+  .nota-chip.mid { background: rgba(247,198,111,.15); color: var(--accent2); }
+  .nota-chip.low { background: rgba(247,111,111,.15); color: var(--red); }
+  .type-badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; }
+  .type-accept { background: rgba(93,232,160,.15); color: var(--green); }
+  .type-refuz { background: rgba(247,111,111,.15); color: var(--red); }
+  .empty-state { text-align: center; padding: 60px; color: var(--muted); }
+  .empty-icon { font-size: 40px; margin-bottom: 12px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
+  .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 4px; }
+  .stat-val { font-family: 'DM Serif Display', serif; font-size: 32px; }
+  .stat-lbl { font-size: 12px; color: var(--muted); }
+  .loading { text-align: center; padding: 40px; color: var(--muted); font-size: 14px; }
+  .hidden { display: none; }
+  @media (max-width: 768px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .criteria-grid { grid-template-columns: 1fr 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    header { padding: 14px 16px; }
+    .container { padding: 20px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- AUTH SCREEN -->
+<div id="auth-screen" class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="auth-logo-dot">📋</div>
+      <div>
+        <div class="auth-title">Evaluări Servicii Fixe</div>
+        <div class="auth-sub">București · Sistem de evaluare apeluri</div>
+      </div>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchAuth(&#39;login&#39;)">Conectare</button>
+      <button class="auth-tab" onclick="switchAuth(&#39;register&#39;)">Cont nou</button>
+    </div>
+    <div class="auth-field">
+      <div class="auth-label">Email</div>
+      <input type="text" id="auth-email" class="auth-input" placeholder="email@exemplu.ro">
+    </div>
+    <div class="auth-field">
+      <div class="auth-label">Parolă</div>
+      <input type="password" id="auth-pass" class="auth-input" placeholder="••••••••" onkeydown="if(event.key===&#39;Enter&#39;)doAuth()">
+    </div>
+    <div id="auth-name-field" class="auth-field hidden">
+      <div class="auth-label">Nume complet</div>
+      <input type="text" id="auth-name" class="auth-input" placeholder="ex. Maria Ionescu">
+    </div>
+    <button class="auth-btn" id="auth-btn" onclick="doAuth()">Conectare</button>
+    <div id="auth-msg" style="display:none" class="auth-msg"></div>
+  </div>
+</div>
+
+<!-- APP SCREEN -->
+<div id="app-screen" class="hidden">
+  <header>
+    <div class="logo">
+      <div class="logo-dot">📋</div>
+      <div>
+        <div class="logo-text">Evaluări Servicii Fixe</div>
+        <div class="logo-sub">București · Sistem de evaluare apeluri</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="btn btn-success" onclick="exportExcel()">⬇ Export Excel</button>
+      <div class="user-badge" id="user-email-display">—</div>
+      <button class="btn-logout" onclick="doLogout()">Ieșire</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab active" onclick="showTab(&#39;form&#39;)">➕ Evaluare Nouă</button>
+      <button class="tab" onclick="showTab(&#39;list&#39;)">📋 Lista Evaluări</button>
+      <button class="tab" onclick="showTab(&#39;raport&#39;)">📊 Raport</button>
+      <button class="tab" onclick="showTab(&#39;setari&#39;)">⚙️ Setări</button>
+      <button class="tab hidden" id="tab-admin-btn" onclick="showTab(&#39;admin&#39;)">👑 Admin</button>
+    </div>
+
+    <!-- FORM -->
+    <div id="tab-form">
+      <div class="form-grid">
+        <div class="field">
+          <label>Nume Agent</label>
+          <input type="text" id="f-agent" placeholder="ex. Alexandra Zahiu" list="agents-list">
+          <datalist id="agents-list"></datalist>
+        </div>
+        <div class="field">
+          <label>Tip Apel</label>
+          <select id="f-tip" onchange="renderCriteriaGrid(); calcNota();">
+            <option value="accept">Accept</option>
+            <option value="refuz">Refuz</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Săptămâna</label>
+          <select id="f-saptamana">
+            <option value="W1">Săptămâna 1</option>
+            <option value="W2">Săptămâna 2</option>
+            <option value="W3">Săptămâna 3</option>
+            <option value="W4">Săptămâna 4</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Notă Evaluare (auto-calculată)</label>
+          <input type="number" id="f-nota" step="0.01" placeholder="se calculează automat" readonly="" style="opacity:.6">
+        </div>
+      </div>
+      <div class="criteria-section">
+        <div class="criteria-title">✦ Criterii Evaluare</div>
+        <div class="criteria-grid" id="criteria-grid"></div>
+      </div>
+      <div class="nota-box">
+        <div>
+          <div class="nota-label">Nota calculată automat</div>
+          <div class="nota-value" id="nota-display">—</div>
+          <div class="nota-sub" id="nota-sub">Completați criteriile pentru a calcula</div>
+        </div>
+        <div class="nota-bar-wrap">
+          <div class="nota-bar-bg"><div class="nota-bar-fill" id="nota-bar" style="width:0%"></div></div>
+          <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:var(--muted)"><span>0</span><span>2.5</span><span>5</span></div>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:16px">
+        <label>Comentarii</label>
+        <textarea id="f-comentarii" placeholder="Observații despre apel..."></textarea>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-secondary" onclick="resetForm()">↺ Resetează</button>
+        <button class="btn btn-primary" id="btn-salveaza" onclick="adaugaEvaluare()">✓ Salvează Evaluarea</button>
+      </div>
+    </div>
+
+    <!-- LISTA -->
+    <div id="tab-list" class="hidden">
+      <div class="table-section">
+        <div class="table-header">
+          <div class="table-title">Evaluări salvate</div>
+          <span class="badge" id="count-badge">0</span>
+        </div>
+        <div style="padding:14px 20px;border-bottom:1px solid var(--border);display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <select id="filter-saptamana" onchange="renderLista()" style="width:auto;padding:6px 12px;font-size:13px">
+            <option value="">Toate săptămânile</option>
+            <option value="W1">Săptămâna 1</option>
+            <option value="W2">Săptămâna 2</option>
+            <option value="W3">Săptămâna 3</option>
+            <option value="W4">Săptămâna 4</option>
+          </select>
+          <select id="filter-tip" onchange="renderLista()" style="width:auto;padding:6px 12px;font-size:13px">
+            <option value="">Toate tipurile</option>
+            <option value="accept">Accept</option>
+            <option value="refuz">Refuz</option>
+          </select>
+          <select id="filter-agent" onchange="renderLista()" style="width:auto;padding:6px 12px;font-size:13px">
+            <option value="">Toți agenții</option>
+          </select>
+          <button class="btn btn-secondary btn-sm" onclick="resetFiltre()">✕ Resetează filtre</button>
+        </div>
+        <div id="table-container"><div class="loading">Se încarcă...</div></div>
+      </div>
+    </div>
+
+    <!-- RAPORT -->
+    <div id="tab-raport" class="hidden">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-val" id="st-total">0</div><div class="stat-lbl">Total Evaluări</div></div>
+        <div class="stat-card"><div class="stat-val" id="st-accept">0</div><div class="stat-lbl">Accept</div></div>
+        <div class="stat-card"><div class="stat-val" id="st-refuz">0</div><div class="stat-lbl">Refuz</div></div>
+        <div class="stat-card"><div class="stat-val" id="st-medie">—</div><div class="stat-lbl">Medie Generală</div></div>
+      </div>
+      <div class="table-section">
+        <div class="table-header"><div class="table-title">Rezumat per Agent</div></div>
+        <div id="raport-container"><div class="empty-state"><div class="empty-icon">📊</div><div>Nicio dată disponibilă.</div></div></div>
+      </div>
+    </div>
+
+    <!-- SETARI -->
+    <div id="tab-setari" class="hidden">
+      <div class="table-section" style="margin-bottom:24px">
+        <div class="table-header">
+          <div>
+            <div class="table-title">👤 Gestionare Agenți</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px">Salvat în cloud pentru contul tău</div>
+          </div>
+          <span class="badge" id="agenti-count">0</span>
+        </div>
+        <div style="padding:20px;border-bottom:1px solid var(--border)">
+          <div style="display:flex;gap:10px">
+            <input type="text" id="agent-input" placeholder="Nume agent nou..." style="flex:1" onkeydown="if(event.key===&#39;Enter&#39;)adaugaAgent()">
+            <button class="btn btn-primary" onclick="adaugaAgent()">➕ Adaugă</button>
+          </div>
+        </div>
+        <div id="agenti-container"></div>
+        <div style="padding:12px 20px;border-top:1px solid var(--border)">
+          <button class="btn btn-secondary btn-sm" onclick="resetAgenti()">↺ Resetează la lista implicită</button>
+        </div>
+      </div>
+
+      <div class="table-section" style="margin-bottom:24px">
+        <div class="table-header">
+          <div>
+            <div class="table-title">📋 Gestionare Criterii</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px" id="criterii-total-w">Total ponderi: 100%</div>
+          </div>
+          <span class="badge" id="criterii-count">0</span>
+        </div>
+        <div style="padding:20px;border-bottom:1px solid var(--border)">
+          <div style="display:grid;grid-template-columns:1fr auto auto auto;gap:10px;align-items:end">
+            <div class="field">
+              <label>Nume criteriu nou</label>
+              <input type="text" id="criteriu-input" placeholder="ex. Empatie client..." onkeydown="if(event.key===&#39;Enter&#39;)adaugaCriteriu()">
+            </div>
+            <div class="field">
+              <label>Tip apel</label>
+              <select id="criteriu-tip">
+                <option value="both">Ambele</option>
+                <option value="accept">Accept</option>
+                <option value="refuz">Refuz</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Pondere %</label>
+              <input type="number" id="criteriu-w" value="5" min="0" max="100" style="width:80px">
+            </div>
+            <button class="btn btn-primary" onclick="adaugaCriteriu()" style="align-self:end">➕ Adaugă</button>
+          </div>
+        </div>
+        <div id="criterii-container"></div>
+        <div style="padding:12px 20px;border-top:1px solid var(--border)">
+          <button class="btn btn-secondary btn-sm" onclick="resetCriterii()">↺ Resetează la criteriile implicite</button>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB -->
+      <div id="tab-admin" class="hidden">
+        <div class="stats-grid" id="admin-stats-grid">
+          <div class="stat-card"><div class="stat-val" id="adm-total">0</div><div class="stat-lbl">Total Evaluări</div></div>
+          <div class="stat-card"><div class="stat-val" id="adm-utilizatori">0</div><div class="stat-lbl">Utilizatori</div></div>
+          <div class="stat-card"><div class="stat-val" id="adm-accept">0</div><div class="stat-lbl">Accept</div></div>
+          <div class="stat-card"><div class="stat-val" id="adm-medie">—</div><div class="stat-lbl">Medie Generală</div></div>
+        </div>
+
+        <div class="table-section" style="margin-bottom:24px">
+          <div class="table-header">
+            <div class="table-title">📊 Toate Evaluările</div>
+            <div style="display:flex;gap:10px;align-items:center">
+              <span class="badge" id="adm-count">0</span>
+              <button class="btn btn-success btn-sm" onclick="exportAdminExcel()">⬇ Export Excel Total</button>
+            </div>
+          </div>
+          <div id="admin-table-container"><div class="loading">Se încarcă...</div></div>
+        </div>
+
+        <div class="table-section">
+          <div class="table-header"><div class="table-title">👤 Rezumat per Utilizator</div></div>
+          <div id="admin-users-container"><div class="loading">Se încarcă...</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+var sb = null;
+
+const ADMIN_EMAIL = 'miron.marius29@yahoo.com';
+
+const CRITERII_DEFAULT = [
+  { id: 'gdpr',       name: 'GDPR',                        tip: 'both',   w: 0.05 },
+  { id: 'deschidere', name: 'Deschidere Apel',             tip: 'both',   w: 0.10 },
+  { id: 'nevoia',     name: 'Identifica Nevoia',           tip: 'accept', w: 0.10 },
+  { id: 'obiectia',   name: 'Trateaza Obiectia',           tip: 'both',   w: 0.15 },
+  { id: 'solutii',    name: 'Propune Solutii',             tip: 'both',   w: 0.10 },
+  { id: 'acord',      name: 'Acord Verbal Complet',        tip: 'accept', w: 0.10 },
+  { id: 'aplicatii',  name: 'Aplicatii',                   tip: 'both',   w: 0.05 },
+  { id: 'retentie',   name: 'Achizitie In retentie',       tip: 'accept', w: 0.05 },
+  { id: 'oferta',     name: 'Propune oferta in beneficii', tip: 'both',   w: 0.15 },
+  { id: 'atitudine',  name: 'Atitudine',                   tip: 'both',   w: 0.10 },
+  { id: 'tarif',      name: 'Tarif Identic',               tip: 'accept', w: 0.05 },
+];
+
+const AGENTI_DEFAULT = [
+  'Alexandra Zahiu','Andra Albu','Bianca Simion','Diana Anghel','Maria Enache',
+  'Oana Manta','Georgeana Aciobanitei','Alexandra Simionescu','Maria Cojocaru',
+  'Livia Iordan','Carmen Serbanescu','Mirela Nita','Narcisa Petru',
+  'Roxana Mihalcea','Diana Dima','Catalina Tarus'
+];
+
+var currentUser = null;
+var evaluari = [];
+var agenti = AGENTI_DEFAULT.slice();
+var criterii = JSON.parse(JSON.stringify(CRITERII_DEFAULT));
+var stare = {};
+
+// ===== AUTH =====
+var authMode = 'login';
+
+function switchAuth(mode) {
+  authMode = mode;
+  document.querySelectorAll('.auth-tab').forEach(function(t,i){ t.classList.toggle('active', (i===0&&mode==='login')||(i===1&&mode==='register')); });
+  document.getElementById('auth-btn').textContent = mode === 'login' ? 'Conectare' : 'Creează cont';
+  document.getElementById('auth-name-field').classList.toggle('hidden', mode === 'login');
+  document.getElementById('auth-msg').style.display = 'none';
+}
+
+function showAuthMsg(msg, type) {
+  var el = document.getElementById('auth-msg');
+  el.textContent = msg;
+  el.className = 'auth-msg ' + type;
+  el.style.display = 'block';
+}
+
+async function doAuth() {
+  if (!sb || !sb.auth) sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  var email = document.getElementById('auth-email').value.trim();
+  var pass = document.getElementById('auth-pass').value;
+  var btn = document.getElementById('auth-btn');
+  if (!email || !pass) { showAuthMsg('Completați email-ul și parola!', 'error'); return; }
+  btn.disabled = true;
+  btn.textContent = 'Se procesează...';
+  try {
+    var result;
+    if (authMode === 'login') {
+      result = await sb.auth.signInWithPassword({ email: email, password: pass });
+    } else {
+      var name = document.getElementById('auth-name').value.trim();
+      result = await sb.auth.signUp({ email: email, password: pass, options: { data: { full_name: name } } });
+      if (!result.error && result.data.user && !result.data.session) {
+        showAuthMsg('Cont creat! Verificați email-ul pentru confirmare.', 'success');
+        btn.disabled = false; btn.textContent = 'Creează cont'; return;
+      }
+    }
+    if (result.error) { showAuthMsg(result.error.message, 'error'); btn.disabled = false; btn.textContent = authMode==='login'?'Conectare':'Creează cont'; return; }
+    currentUser = result.data.user;
+    await initApp();
+  } catch(e) { showAuthMsg('Eroare: ' + e.message, 'error'); btn.disabled = false; btn.textContent = authMode==='login'?'Conectare':'Creează cont'; }
+}
+
+async function doLogout() {
+  try { if (sb) await sb.auth.signOut(); } catch(e) {}
+  currentUser = null;
+  evaluari = [];
+  stare = {};
+  criterii = JSON.parse(JSON.stringify(CRITERII_DEFAULT));
+  document.getElementById('app-screen').classList.add('hidden');
+  document.getElementById('auth-screen').classList.remove('hidden');
+  document.getElementById('auth-email').value = '';
+  document.getElementById('auth-pass').value = '';
+  document.getElementById('auth-msg').style.display = 'none';
+  showTab('form');
+  try { document.getElementById('tab-admin-btn').classList.add('hidden'); } catch(e) {}
+}
+
+// ===== INIT APP =====
+async function initApp() {
+  document.getElementById('auth-screen').classList.add('hidden');
+  document.getElementById('app-screen').classList.remove('hidden');
+  document.getElementById('user-email-display').textContent = currentUser.email;
+  if (currentUser.email === ADMIN_EMAIL) {
+    document.getElementById('tab-admin-btn').classList.remove('hidden');
+  }
+  await incarcaSetari();
+  await incarcaEvaluari();
+  renderCriteriaGrid();
+  renderLista();
+}
+
+// ===== SETARI CLOUD =====
+async function incarcaSetari() {
+  var res = await sb.from('setari_utilizator').select('*').eq('user_id', currentUser.id).single();
+  if (res.data) {
+    if (res.data.agenti && res.data.agenti.length > 0) agenti = res.data.agenti;
+    if (res.data.criterii && res.data.criterii.length > 0) criterii = res.data.criterii;
+  }
+  document.getElementById('agents-list').innerHTML = agenti.map(function(a){ return '<option value="'+a+'">'; }).join('');
+}
+
+async function salveazaSetari() {
+  await sb.from('setari_utilizator').upsert({ user_id: currentUser.id, agenti: agenti, criterii: criterii, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+}
+
+// ===== EVALUARI CLOUD =====
+async function incarcaEvaluari() {
+  var res = await sb.from('evaluari').select('*').eq('user_id', currentUser.id).order('created_at', { ascending: false });
+  evaluari = res.data || [];
+  renderLista();
+}
+
+async function adaugaEvaluare() {
+  var agent = document.getElementById('f-agent').value.trim();
+  var tip = document.getElementById('f-tip').value;
+  var saptamana = document.getElementById('f-saptamana').value;
+  var notaVal = document.getElementById('f-nota').value;
+  var comentarii = document.getElementById('f-comentarii').value.trim();
+  if (!agent) { alert('Introduceti numele agentului!'); return; }
+  if (!notaVal) { alert('Completati cel putin un criteriu!'); return; }
+  var btn = document.getElementById('btn-salveaza');
+  btn.disabled = true; btn.textContent = 'Se salvează...';
+  var res = await sb.from('evaluari').insert({
+    user_id: currentUser.id, agent: agent, tip: tip, saptamana: saptamana,
+    nota: parseFloat(notaVal), criterii: stare, comentarii: comentarii,
+    data: new Date().toLocaleDateString('ro-RO')
+  }).select().single();
+  btn.disabled = false; btn.textContent = '✓ Salvează Evaluarea';
+  if (res.error) { alert('Eroare la salvare: ' + res.error.message); return; }
+  evaluari.unshift(res.data);
+  resetForm(); renderLista(); showTab('list');
+  toast('Evaluare salvata cu succes!');
+}
+
+async function sterge(id) {
+  if (!confirm('Stergi aceasta evaluare?')) return;
+  await sb.from('evaluari').delete().eq('id', id);
+  evaluari = evaluari.filter(function(e){ return e.id !== id; });
+  renderLista();
+}
+
+// ===== TABS =====
+function showTab(t) {
+  ['form','list','raport','setari','admin'].forEach(function(id){ document.getElementById('tab-'+id).classList.toggle('hidden', id!==t); });
+  document.querySelectorAll('.tab').forEach(function(el,i){ el.classList.toggle('active', ['form','list','raport','setari','admin'][i]===t); });
+  if (t==='raport') renderRaport();
+  if (t==='setari') { renderAgenti(); renderCriterii(); }
+  if (t==='admin') renderAdmin();
+}
+
+// ===== FORM =====
+function renderCriteriaGrid() {
+  var grid = document.getElementById('criteria-grid');
+  var tip = document.getElementById('f-tip').value;
+  grid.innerHTML = '';
+  criterii.forEach(function(c) {
+    var activ = c.tip==='both' || c.tip===tip;
+    var div = document.createElement('div');
+    div.className = 'criteriu-card';
+    if (!activ) div.style.cssText = 'opacity:.4;pointer-events:none';
+    var v = stare[c.id];
+    div.innerHTML = '<div class="criteriu-name">'+c.name+'</div><div class="toggle-row"><button class="toggle-btn '+(v===1?'sel-da':'')+'" onclick="setSt(\''+c.id+'\',1)">&#10003; DA</button><button class="toggle-btn '+(v===0?'sel-nu':'')+'" onclick="setSt(\''+c.id+'\',0)">&#10007; NU</button><button class="toggle-btn '+(v===undefined||v===null?'sel-na':'')+'" onclick="setSt(\''+c.id+'\',null)">&mdash; N/A</button></div>';
+    grid.appendChild(div);
+  });
+}
+
+function setSt(id, val) {
+  if (val===null) delete stare[id]; else stare[id]=val;
+  renderCriteriaGrid(); calcNota();
+}
+
+function calcNota() {
+  var tip = document.getElementById('f-tip').value;
+  var sum=0, wTot=0;
+  criterii.forEach(function(c) {
+    if (c.tip!=='both' && c.tip!==tip) return;
+    var v = stare[c.id];
+    if (v===0||v===1) { sum+=v*c.w; wTot+=c.w; }
+  });
+  if (wTot===0) {
+    document.getElementById('nota-display').textContent='—';
+    document.getElementById('nota-sub').textContent='Completati criteriile pentru a calcula';
+    document.getElementById('nota-bar').style.width='0%';
+    document.getElementById('f-nota').value=''; return;
+  }
+  var nota=(sum/wTot)*5;
+  document.getElementById('nota-display').textContent=nota.toFixed(2);
+  document.getElementById('nota-sub').textContent='Nota calculata din criteriile completate';
+  document.getElementById('nota-bar').style.width=(nota/5*100)+'%';
+  document.getElementById('f-nota').value=nota.toFixed(4);
+}
+
+function resetForm() {
+  document.getElementById('f-agent').value='';
+  document.getElementById('f-tip').value='accept';
+  document.getElementById('f-saptamana').value='W1';
+  document.getElementById('f-nota').value='';
+  document.getElementById('f-comentarii').value='';
+  stare={}; renderCriteriaGrid(); calcNota();
+}
+
+// ===== LISTA =====
+function renderLista() {
+  // Populează dropdown agenți
+  var agentSelect = document.getElementById('filter-agent');
+  var selectedAgent = agentSelect.value;
+  var agentiUnici = [...new Set(evaluari.map(function(e){return e.agent;}))].sort();
+  agentSelect.innerHTML = '<option value="">Toți agenții</option>' + agentiUnici.map(function(a){return '<option value="'+a+'"'+(a===selectedAgent?' selected':'')+'>'+a+'</option>';}).join('');
+
+  // Aplică filtre
+  var filtSapt = document.getElementById('filter-saptamana').value;
+  var filtTip = document.getElementById('filter-tip').value;
+  var filtAgent = agentSelect.value;
+
+  var filtrate = evaluari.filter(function(e) {
+    if (filtSapt && e.saptamana !== filtSapt) return false;
+    if (filtTip && e.tip !== filtTip) return false;
+    if (filtAgent && e.agent !== filtAgent) return false;
+    return true;
+  });
+
+  document.getElementById('count-badge').textContent = filtrate.length + (filtrate.length !== evaluari.length ? ' / ' + evaluari.length : '');
+  var c = document.getElementById('table-container');
+  if (!filtrate.length) {
+    c.innerHTML = '<div class="empty-state"><div class="empty-icon">📭</div><div>' + (evaluari.length ? 'Niciun rezultat pentru filtrele selectate.' : 'Nicio evaluare salvată încă.') + '</div></div>';
+    return;
+  }
+  var rows = filtrate.map(function(e) {
+    var nc = e.nota>=3.5?'high':e.nota>=2.5?'mid':'low';
+    var tc = e.tip==='accept'?'type-accept':'type-refuz';
+    return '<tr><td>'+e.data+'</td><td><strong>'+e.agent+'</strong></td><td><span class="type-badge '+tc+'">'+e.tip.toUpperCase()+'</span></td><td>'+e.saptamana+'</td><td><span class="nota-chip '+nc+'">'+parseFloat(e.nota).toFixed(2)+'</span></td><td style="max-width:200px;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(e.comentarii||'—')+'</td><td><button class="btn btn-danger" onclick="sterge(\''+e.id+'\')">&#10005;</button></td></tr>';
+  }).join('');
+  c.innerHTML = '<table><thead><tr><th>Data</th><th>Agent</th><th>Tip</th><th>Sapt.</th><th>Nota</th><th>Comentarii</th><th></th></tr></thead><tbody>'+rows+'</tbody></table>';
+}
+
+function resetFiltre() {
+  document.getElementById('filter-saptamana').value = '';
+  document.getElementById('filter-tip').value = '';
+  document.getElementById('filter-agent').value = '';
+  renderLista();
+}
+
+// ===== RAPORT =====
+function renderRaport() {
+  var total=evaluari.length;
+  var accept=evaluari.filter(function(e){return e.tip==='accept';}).length;
+  var refuz=evaluari.filter(function(e){return e.tip==='refuz';}).length;
+  var medie=total?(evaluari.reduce(function(s,e){return s+parseFloat(e.nota);},0)/total).toFixed(2):'—';
+  document.getElementById('st-total').textContent=total;
+  document.getElementById('st-accept').textContent=accept;
+  document.getElementById('st-refuz').textContent=refuz;
+  document.getElementById('st-medie').textContent=medie;
+  var c=document.getElementById('raport-container');
+  if (!evaluari.length) { c.innerHTML='<div class="empty-state"><div class="empty-icon">&#128202;</div><div>Nicio data.</div></div>'; return; }
+  var byAgent={};
+  evaluari.forEach(function(e){ if(!byAgent[e.agent]) byAgent[e.agent]=[]; byAgent[e.agent].push(e); });
+  var rows=Object.keys(byAgent).map(function(ag) {
+    var evs=byAgent[ag], nr=evs.length;
+    var acc=evs.filter(function(e){return e.tip==='accept';}).length;
+    var ref=evs.filter(function(e){return e.tip==='refuz';}).length;
+    var med=(evs.reduce(function(s,e){return s+parseFloat(e.nota);},0)/nr).toFixed(2);
+    var nc=parseFloat(med)>=3.5?'high':parseFloat(med)>=2.5?'mid':'low';
+    return '<tr><td><strong>'+ag+'</strong></td><td>'+nr+'</td><td>'+acc+'</td><td>'+ref+'</td><td><span class="nota-chip '+nc+'">'+med+'</span></td></tr>';
+  }).join('');
+  c.innerHTML='<table><thead><tr><th>Agent</th><th>Total</th><th>Accept</th><th>Refuz</th><th>Medie</th></tr></thead><tbody>'+rows+'</tbody></table>';
+}
+
+// ===== SETARI AGENTI =====
+function renderAgenti() {
+  document.getElementById('agenti-count').textContent=agenti.length;
+  document.getElementById('agents-list').innerHTML=agenti.map(function(a){return '<option value="'+a+'">';}).join('');
+  var c=document.getElementById('agenti-container');
+  c.innerHTML='<table><thead><tr><th>#</th><th>Nume Agent</th><th></th></tr></thead><tbody>'+agenti.map(function(a,i){return '<tr><td style="color:var(--muted)">'+(i+1)+'</td><td><strong>'+a+'</strong></td><td style="text-align:right"><button class="btn btn-danger" onclick="stergeAgent('+i+')">&#10005;</button></td></tr>';}).join('')+'</tbody></table>';
+}
+
+function adaugaAgent() {
+  var input=document.getElementById('agent-input');
+  var nume=input.value.trim();
+  if (!nume) { alert('Introduceti un nume!'); return; }
+  if (agenti.indexOf(nume)>=0) { alert('Agentul exista deja!'); return; }
+  agenti.push(nume); salveazaSetari(); renderAgenti(); input.value='';
+  toast('Agent "'+nume+'" adaugat!');
+}
+
+function stergeAgent(idx) {
+  if (!confirm('Stergi agentul "'+agenti[idx]+'"?')) return;
+  var nume=agenti.splice(idx,1)[0]; salveazaSetari(); renderAgenti();
+  toast('Agent "'+nume+'" sters.');
+}
+
+function resetAgenti() {
+  if (!confirm('Resetezi lista la cei 16 agenti impliciti?')) return;
+  agenti=AGENTI_DEFAULT.slice(); salveazaSetari(); renderAgenti();
+  toast('Lista de agenti resetata.');
+}
+
+// ===== SETARI CRITERII =====
+function renderCriterii() {
+  document.getElementById('criterii-count').textContent=criterii.length;
+  var wPct=Math.round(criterii.reduce(function(s,c){return s+c.w;},0)*100);
+  var col=Math.abs(wPct-100)<1?'var(--green)':'var(--accent2)';
+  document.getElementById('criterii-total-w').innerHTML='Total ponderi: <strong style="color:'+col+'">'+wPct+'%</strong>'+(Math.abs(wPct-100)>=1?' ⚠️ (ideal = 100%)':'');
+  var c=document.getElementById('criterii-container');
+  var n=criterii.length;
+  c.innerHTML='<table><thead><tr><th>#</th><th>Nume</th><th>Tip Apel</th><th>Pondere</th><th>Ordine</th><th></th></tr></thead><tbody>'+criterii.map(function(cr,i){
+    return '<tr><td style="color:var(--muted)">'+(i+1)+'</td><td><strong>'+cr.name+'</strong></td><td><select onchange="updateCriteriu('+i+',\'tip\',this.value)" style="padding:4px 8px;font-size:12px;width:auto"><option value="both"'+(cr.tip==='both'?' selected':'')+'>Ambele</option><option value="accept"'+(cr.tip==='accept'?' selected':'')+'>Accept</option><option value="refuz"'+(cr.tip==='refuz'?' selected':'')+'>Refuz</option></select></td><td><div style="display:flex;align-items:center;gap:6px"><input type="number" min="0" max="100" step="1" value="'+Math.round(cr.w*100)+'" onchange="updateCriteriu('+i+',\'w\',this.value)" style="width:64px;padding:4px 8px;font-size:12px;text-align:center"><span style="font-size:12px;color:var(--muted)">%</span></div></td><td><div style="display:flex;gap:4px"><button class="btn btn-secondary btn-sm" style="padding:4px 9px" onclick="mutaCriteriu('+i+',-1)"'+(i===0?' disabled':'')+'>&#8593;</button><button class="btn btn-secondary btn-sm" style="padding:4px 9px" onclick="mutaCriteriu('+i+',1)"'+(i===n-1?' disabled':'')+'>&#8595;</button></div></td><td style="text-align:right"><button class="btn btn-danger" onclick="stergeCriteriu('+i+')">&#10005;</button></td></tr>';
+  }).join('')+'</tbody></table>';
+}
+
+function updateCriteriu(idx,field,val) {
+  if (field==='w') criterii[idx].w=parseFloat(val)/100; else criterii[idx][field]=val;
+  salveazaSetari(); renderCriterii(); renderCriteriaGrid(); calcNota();
+}
+
+function mutaCriteriu(idx,dir) {
+  var ni=idx+dir;
+  if (ni<0||ni>=criterii.length) return;
+  var tmp=criterii[idx]; criterii[idx]=criterii[ni]; criterii[ni]=tmp;
+  salveazaSetari(); renderCriterii(); renderCriteriaGrid();
+}
+
+function adaugaCriteriu() {
+  var nume=document.getElementById('criteriu-input').value.trim();
+  if (!nume) { alert('Introduceti numele criteriului!'); return; }
+  var tip=document.getElementById('criteriu-tip').value;
+  var w=parseFloat(document.getElementById('criteriu-w').value)/100||0.05;
+  criterii.push({id:'c_'+Date.now(),name:nume,tip:tip,w:w});
+  salveazaSetari(); renderCriterii(); renderCriteriaGrid();
+  document.getElementById('criteriu-input').value='';
+  document.getElementById('criteriu-w').value='5';
+  toast('Criteriu "'+nume+'" adaugat!');
+}
+
+function stergeCriteriu(idx) {
+  if (!confirm('Stergi criteriul "'+criterii[idx].name+'"?')) return;
+  var nume=criterii.splice(idx,1)[0].name;
+  salveazaSetari(); renderCriterii(); renderCriteriaGrid(); calcNota();
+  toast('Criteriu "'+nume+'" sters.');
+}
+
+function resetCriterii() {
+  if (!confirm('Resetezi criteriile la lista implicita?')) return;
+  criterii=JSON.parse(JSON.stringify(CRITERII_DEFAULT));
+  salveazaSetari(); renderCriterii(); renderCriteriaGrid(); calcNota();
+  toast('Criteriile au fost resetate.');
+}
+
+// ===== ADMIN =====
+var toateEvaluarile = [];
+
+async function renderAdmin() {
+  document.getElementById('admin-table-container').innerHTML = '<div class="loading">Se încarcă...</div>';
+  var res = await sb.from('evaluari').select('*').order('created_at', { ascending: false });
+  toateEvaluarile = res.data || [];
+
+  var total = toateEvaluarile.length;
+  var utilizatori = [...new Set(toateEvaluarile.map(function(e){return e.user_id;}))].length;
+  var accept = toateEvaluarile.filter(function(e){return e.tip==='accept';}).length;
+  var medie = total ? (toateEvaluarile.reduce(function(s,e){return s+parseFloat(e.nota);},0)/total).toFixed(2) : '—';
+  document.getElementById('adm-total').textContent = total;
+  document.getElementById('adm-utilizatori').textContent = utilizatori;
+  document.getElementById('adm-accept').textContent = accept;
+  document.getElementById('adm-medie').textContent = medie;
+  document.getElementById('adm-count').textContent = total;
+
+  if (!toateEvaluarile.length) {
+    document.getElementById('admin-table-container').innerHTML = '<div class="empty-state"><div class="empty-icon">📭</div><div>Nicio evaluare.</div></div>';
+    document.getElementById('admin-users-container').innerHTML = '';
+    return;
+  }
+
+  var rows = toateEvaluarile.map(function(e) {
+    var nc = e.nota>=3.5?'high':e.nota>=2.5?'mid':'low';
+    var tc = e.tip==='accept'?'type-accept':'type-refuz';
+    return '<tr><td>'+e.data+'</td><td><strong>'+e.agent+'</strong></td><td style="font-size:11px;color:var(--muted)">'+e.user_id.substring(0,8)+'...</td><td><span class="type-badge '+tc+'">'+e.tip.toUpperCase()+'</span></td><td>'+e.saptamana+'</td><td><span class="nota-chip '+nc+'">'+parseFloat(e.nota).toFixed(2)+'</span></td><td style="max-width:150px;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(e.comentarii||'—')+'</td></tr>';
+  }).join('');
+  document.getElementById('admin-table-container').innerHTML = '<table><thead><tr><th>Data</th><th>Agent</th><th>User</th><th>Tip</th><th>Sapt.</th><th>Nota</th><th>Comentarii</th></tr></thead><tbody>'+rows+'</tbody></table>';
+
+  var byUser = {};
+  toateEvaluarile.forEach(function(e){ if(!byUser[e.user_id]) byUser[e.user_id]=[]; byUser[e.user_id].push(e); });
+  var userRows = Object.keys(byUser).map(function(uid) {
+    var evs=byUser[uid], nr=evs.length;
+    var acc=evs.filter(function(e){return e.tip==='accept';}).length;
+    var ref=evs.filter(function(e){return e.tip==='refuz';}).length;
+    var med=(evs.reduce(function(s,e){return s+parseFloat(e.nota);},0)/nr).toFixed(2);
+    var nc=parseFloat(med)>=3.5?'high':parseFloat(med)>=2.5?'mid':'low';
+    return '<tr><td style="font-size:11px;color:var(--muted)">'+uid.substring(0,12)+'...</td><td>'+nr+'</td><td>'+acc+'</td><td>'+ref+'</td><td><span class="nota-chip '+nc+'">'+med+'</span></td></tr>';
+  }).join('');
+  document.getElementById('admin-users-container').innerHTML = '<table><thead><tr><th>User ID</th><th>Total</th><th>Accept</th><th>Refuz</th><th>Medie</th></tr></thead><tbody>'+userRows+'</tbody></table>';
+}
+
+function exportAdminExcel() {
+  if (!toateEvaluarile.length) { alert('Nu exista evaluari!'); return; }
+  var baza = toateEvaluarile.map(function(e) {
+    var row = {'User ID': e.user_id, 'Agent': e.agent, 'Accept': e.tip==='accept'?1:null, 'Refuz': e.tip==='refuz'?1:null, 'Nota': e.nota, 'Saptamana': e.saptamana, 'Comentarii': e.comentarii||'', 'Data': e.data};
+    return row;
+  });
+  var wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(baza), 'Toate Evaluarile');
+  var luna = new Date().toLocaleDateString('ro-RO',{month:'long',year:'numeric'}).replace(' ','_');
+  XLSX.writeFile(wb, 'Admin_Toate_Evaluarile_'+luna+'.xlsx');
+  toast('Excel exportat!');
+}
+
+// ===== EXPORT =====
+function exportExcel() {
+  if (!evaluari.length) { alert('Nu exista evaluari de exportat!'); return; }
+  var baza=evaluari.map(function(e) {
+    var row={'Agent':e.agent,'Accept':e.tip==='accept'?1:null,'Refuz':e.tip==='refuz'?1:null};
+    criterii.forEach(function(c){ row[c.name]=(e.criterii&&e.criterii[c.id]!==undefined)?e.criterii[c.id]:null; });
+    row['Nota Evaluare']=e.nota; row['Comentarii']=e.comentarii||''; row['Saptamana']=e.saptamana;
+    return row;
+  });
+  var byAgent={};
+  evaluari.forEach(function(e){ if(!byAgent[e.agent]) byAgent[e.agent]=[]; byAgent[e.agent].push(e); });
+  var raport=Object.keys(byAgent).map(function(ag) {
+    var evs=byAgent[ag],nr=evs.length;
+    var acc=evs.filter(function(e){return e.tip==='accept';}).length;
+    var ref=evs.filter(function(e){return e.tip==='refuz';}).length;
+    var med=evs.reduce(function(s,e){return s+parseFloat(e.nota);},0)/nr;
+    var row={'Nume Agent':ag,'Nr Evaluari':nr,'Accept':acc,'Refuz':ref,'Medie Nota':parseFloat(med.toFixed(4))};
+    criterii.forEach(function(c){ var vals=evs.map(function(e){return (e.criterii&&e.criterii[c.id]!==undefined)?e.criterii[c.id]:null;}).filter(function(v){return v!==null;}); row[c.name]=vals.length?vals.reduce(function(a,b){return a+b;},0)/vals.length:null; });
+    return row;
+  });
+  var wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(raport),'Raport');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(baza),'baza evaluari');
+  var luna=new Date().toLocaleDateString('ro-RO',{month:'long',year:'numeric'}).replace(' ','_');
+  XLSX.writeFile(wb,'Raport_Evaluari_Fixe_'+luna+'.xlsx');
+  toast('Excel exportat!');
+}
+
+// ===== TOAST =====
+function toast(msg) {
+  var t=document.createElement('div');
+  t.textContent=msg;
+  t.style.cssText='position:fixed;bottom:24px;right:24px;background:var(--green);color:#0f2a1e;padding:12px 20px;border-radius:10px;font-weight:600;font-size:14px;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,.4)';
+  document.body.appendChild(t);
+  setTimeout(function(){t.remove();},3000);
+}
+
+// ===== AUTO LOGIN =====
+sb.auth.getSession().then(function(res) {
+  if (res.data.session) { currentUser=res.data.session.user; initApp(); }
+});
+sb.auth.onAuthStateChange(function(event, session) {
+  if (event==='SIGNED_IN' && session) { currentUser=session.user; }
+  if (event==='SIGNED_OUT') { currentUser=null; }
+});
+</script>
+<script src="./16_files/xlsx.full.min.js.download"></script>
+<script src="./16_files/supabase.min.js.download"></script>
+<script>
+sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+sb.auth.getSession().then(function(res) {
+  if (res.data.session) { currentUser=res.data.session.user; initApp(); }
+});
+sb.auth.onAuthStateChange(function(event, session) {
+  if (event==='SIGNED_IN' && session) { currentUser=session.user; }
+  if (event==='SIGNED_OUT') { currentUser=null; }
+});
+</script>
+
+
+</body></html>
